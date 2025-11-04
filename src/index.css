@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 180 45% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 45% 15%;
+
+    --primary: 174 60% 31%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 174 65% 45%;
+
+    --secondary: 180 15% 95%;
+    --secondary-foreground: 180 45% 15%;
+
+    --muted: 180 15% 96%;
+    --muted-foreground: 180 10% 45%;
+
+    --accent: 174 50% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 15% 90%;
+    --input: 180 15% 90%;
+    --ring: 174 60% 31%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(174 60% 31%), hsl(174 65% 45%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(180 15% 98%));
+    --shadow-elegant: 0 10px 30px -10px hsl(174 60% 31% / 0.2);
+    --shadow-glow: 0 0 40px hsl(174 65% 45% / 0.15);
+  }
+
+  .dark {
+    --background: 180 45% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 180 40% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 180 40% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 174 65% 45%;
+    --primary-foreground: 180 45% 8%;
+    --primary-glow: 174 70% 55%;
+
+    --secondary: 180 30% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 180 30% 15%;
+    --muted-foreground: 180 10% 65%;
+
+    --accent: 174 60% 35%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 180 30% 18%;
+    --input: 180 30% 18%;
+    --ring: 174 65% 45%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(174 65% 45%), hsl(174 70% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(180 45% 8%), hsl(180 40% 10%));
+    --shadow-elegant: 0 10px 30px -10px hsl(174 65% 45% / 0.3);
+    --shadow-glow: 0 0 40px hsl(174 70% 55% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
